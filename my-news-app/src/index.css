@@ -1,0 +1,48 @@
+/* ✅ CORRECTED - allows scrolling */
+body, html {
+  margin: 0;
+  padding: 0;
+  background: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  background: white;
+}
+
+
+/* ✅ Optional: Show the 2x3 grid lines (for development) */
+.debug-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.debug-grid::before,
+.debug-grid::after {
+  content: '';
+  position: absolute;
+  background: rgba(0,0,0,0.1);
+}
+
+/* Horizontal line at 50vh */
+.debug-grid::before {
+  top: 50vh;
+  left: 0;
+  width: 100vw;
+  height: 1px;
+}
+
+/* Vertical lines at 33.33vw and 66.66vw */
+.debug-grid::after {
+  top: 0;
+  left: 33.33vw;
+  width: 1px;
+  height: 100vh;
+  box-shadow: 33.33vw 0 0 rgba(0,0,0,0.1);
+}

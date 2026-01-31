@@ -1,0 +1,224 @@
+.news-container {
+  width: 33.33vw;   
+  height: 50vh;     
+  background: white;
+  border: 2px solid #4e73df;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  
+  position: absolute;
+  top: 50vh;        
+  left: 33.33vw;    
+}
+
+.news-box {
+  height: 100%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation Tabs */
+.news-nav {
+  display: flex;
+  background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+  border-bottom: 1px solid #e3e6f0;
+}
+
+.nav-link {
+  flex: 1;
+  padding: 12px 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-link:last-child {
+  border-right: none;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.3);
+  font-weight: 700;
+}
+
+/* Scrolling Area */
+.news-scroll {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.news-list {
+  position: absolute;
+  width: 100%;
+  padding: 0;
+}
+
+/* ✅ CBSE Style - Tight spacing between individual news */
+.news-item {
+  margin-bottom: 0;
+  background: white;
+}
+
+.news-content-wrapper {
+  padding: 6px 16px;
+}
+
+.news-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+  word-wrap: break-word;
+  margin-bottom: 2px;
+}
+
+/* ✅ News WITH attachment - Blue + Underlined */
+.news-with-attachment {
+  color: #0066cc !important;  /* CBSE blue */
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 400;
+  display: inline;
+}
+
+.news-with-attachment:hover {
+  color: #0052a3 !important;  /* Darker blue on hover */
+}
+
+/* ✅ News WITHOUT attachment - Black text */
+.news-without-attachment {
+  color: #000000 !important;  /* Pure black */
+  text-decoration: none;
+  font-weight: 400;
+  display: inline;
+}
+
+/* Loading, Error, Empty States */
+.loading,
+.error-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  color: #5a5c69;
+}
+
+.loading-spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #e3e6f0;
+  border-top: 3px solid #4e73df;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p,
+.error-state p,
+.empty-state p {
+  font-size: 0.9rem;
+  margin: 8px 0;
+}
+
+.error-state button,
+.empty-state button {
+  background: #4e73df;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 12px;
+  transition: background 0.2s ease;
+}
+
+.error-state button:hover,
+.empty-state button:hover {
+  background: #224abe;
+}
+
+/* ✅ MASSIVE gap to completely hide repetition */
+.scroll-spacer {
+  height: 300px;  /* ✅ HUGE space - users will never see the repeat */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .news-container {
+    width: 45vw;
+    height: 45vh;
+    left: 27.5vw;
+    top: 27.5vh;
+  }
+  
+  .nav-link {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .news-text {
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+  
+  .news-content-wrapper {
+    padding: 5px 14px;
+  }
+  
+  .scroll-spacer {
+    height: 250px;  /* ✅ Large gap on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .news-container {
+    width: 80vw;
+    height: 60vh;
+    left: 10vw;
+    top: 20vh;
+  }
+  
+  .nav-link {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+  
+  .news-text {
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+  
+  .news-content-wrapper {
+    padding: 4px 12px;
+  }
+  
+  .scroll-spacer {
+    height: 200px;  /* ✅ Large gap on small screens */
+  }
+}

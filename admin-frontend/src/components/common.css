@@ -1,0 +1,53 @@
+.table {
+  display: flex;
+  flex-direction: column;
+}
+
+.thead, .tr {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tr {
+  align-items: center;
+}
+
+.thead {
+  font-weight: bold;
+  background: #f0f0f0;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  width: 500px;
+  max-width: 90%;
+}
+
+.modal.large {
+  width: 700px;
+}
+
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.attachment-preview {
+  margin: 10px 0;
+  text-align: center;
+}
